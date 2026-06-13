@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.roblox.com https://assetgame.roblox.com; img-src 'self' https://*.rbxcdn.com https://*.roblox.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;">
+  <title>Roblox Account Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+  <!-- Custom Title Bar -->
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-drag">
+      <div class="titlebar-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#grad1)"/>
+          <path d="M2 17L12 22L22 17" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M2 12L12 17L22 12" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <defs>
+            <linearGradient id="grad1" x1="2" y1="2" x2="22" y2="22">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="titlebar-title" data-i18n="appTitle">Roblox Account Manager</span>
+    </div>
+    <div class="titlebar-controls">
+      <button class="titlebar-btn" id="btn-minimize" aria-label="Minimize">
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="titlebar-btn" id="btn-maximize" aria-label="Maximize">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+      <button class="titlebar-btn titlebar-btn-close" id="btn-close" aria-label="Close">
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="app-content">
+    <!-- ═══════════════════════════════════════════════
+         VIEW: Account Grid (default)
+         ═══════════════════════════════════════════════ -->
+    <div id="view-accounts">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1 class="header-title" data-i18n="appTitle">Roblox Account Manager</h1>
+          <span class="header-badge" id="account-count">0</span>
+
+          <div class="nav-tabs">
+            <button class="nav-tab active" id="tab-accounts">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span data-i18n="navAccounts">Accounts</span>
+            </button>
+            <button class="nav-tab" id="tab-virtual-devices">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+              <span data-i18n="navVirtualDevices">Virtual Devices</span>
+            </button>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-ghost" id="btn-logs" aria-label="Logs" title="Application Logs">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="4 17 10 11 4 5"/>
+              <line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+          </button>
+          <button class="btn btn-ghost" id="btn-settings" aria-label="Settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+          <button class="btn btn-primary" id="btn-add-account">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span data-i18n="addAccount">Add Account</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Panel: Accounts List (default tab) -->
+      <div id="panel-accounts">
+        <!-- Search & Filters -->
+        <div class="filters-bar">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="accounts-search" placeholder="Search accounts..." data-i18n-placeholder="searchAccountsPlaceholder">
+          </div>
+          <div class="group-filter-wrap">
+            <select id="group-filter" class="select-input">
+              <option value="all" data-i18n="filterAllGroups">All Groups</option>
+              <option value="none" data-i18n="filterNoGroup">No Group</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Account Grid -->
+        <div class="accounts-grid" id="accounts-grid">
+          <!-- Account cards will be injected here -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+          <div class="empty-state-icon">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <h2 class="empty-state-title" data-i18n="emptyTitle">No accounts yet</h2>
+          <p class="empty-state-description" data-i18n="emptyDescription">Click "Add Account" to get started</p>
+          <button class="btn btn-primary btn-lg" id="btn-add-empty">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span data-i18n="addAccount">Add Account</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel: Virtual Devices (UGPhone tab) -->
+      <div id="panel-virtual-devices" style="display: none;">
+        <div class="devices-grid" id="devices-grid">
+          <!-- Virtual device cards will be injected here -->
+        </div>
+        <div class="empty-state" id="devices-empty-state" style="display: none;">
+          <div class="empty-state-icon">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+          </div>
+          <h2 class="empty-state-title" data-i18n="emptyDevicesTitle">No active virtual devices</h2>
+          <p class="empty-state-description" data-i18n="emptyDevicesDescription">Start a virtual device from the Accounts list or here to begin</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         VIEW: Account Dashboard
+         ═══════════════════════════════════════════════ -->
+    <div id="view-dashboard" style="display: none;">
+      <!-- Dashboard Top Bar -->
+      <div class="dashboard-topbar">
+        <div class="dashboard-topbar-left">
+          <button class="btn btn-ghost dashboard-back-btn" id="btn-dashboard-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span data-i18n="dashboardBack">Back</span>
+          </button>
+          <div class="dashboard-account-info" id="dashboard-account-info">
+            <div class="dashboard-account-avatar" id="dashboard-avatar"></div>
+            <div class="dashboard-account-names">
+              <span class="dashboard-display-name" id="dashboard-display-name"></span>
+              <span class="dashboard-username" id="dashboard-username"></span>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-topbar-right">
+          <div class="dashboard-robux" id="dashboard-robux">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 8h5a3 3 0 0 1 0 6h-3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span id="dashboard-robux-value">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Content: Two-Pane Layout -->
+      <div class="dashboard-content">
+        <!-- LEFT PANE: Game Search + Recent Games -->
+        <div class="dashboard-left">
+          <!-- Search Bar -->
+          <div class="game-search-wrap">
+            <svg class="game-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="text" class="game-search-input" id="game-search-input" data-i18n-placeholder="dashboardSearchPlaceholder" placeholder="Search experiences..." autocomplete="off" spellcheck="false">
+          </div>
+
+          <!-- Search Results -->
+          <div class="game-section" id="game-search-section" style="display: none;">
+            <h3 class="game-section-title" data-i18n="dashboardSearchResults">Search Results</h3>
+            <div class="game-grid" id="game-search-results"></div>
+          </div>
+
+          <!-- Search Hint -->
+          <div class="game-search-hint" id="game-search-hint">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <p data-i18n="dashboardSearchHint">Search for games to play</p>
+          </div>
+
+          <!-- Recent Games -->
+          <div class="game-section" id="recent-games-section">
+            <h3 class="game-section-title" data-i18n="dashboardRecentGames">Continue Playing</h3>
+            <div class="game-grid" id="recent-games-grid"></div>
+            <div class="game-empty" id="recent-games-empty" style="display: none;">
+              <p data-i18n="dashboardNoRecentGames">No recently played games</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANE: Friends & Stats -->
+        <div class="dashboard-right">
+          <!-- Friends Section -->
+          <div class="friends-panel">
+            <div class="friends-panel-header">
+              <h3 class="friends-panel-title" data-i18n="dashboardFriends">Friends</h3>
+              <button class="btn btn-sm btn-ghost" id="btn-view-all-friends" data-i18n="friendsAll">All</button>
+            </div>
+            <div class="friends-list" id="friends-list">
+              <!-- Friend items injected here -->
+            </div>
+            <div class="friends-empty" id="friends-empty" style="display: none;">
+              <p data-i18n="friendsEmpty">No friends to show</p>
+            </div>
+            <div class="friends-loading" id="friends-loading">
+              <div class="spinner spinner-sm"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         VIEW: Friends List (Full)
+         ═══════════════════════════════════════════════ -->
+    <div id="view-friends" style="display: none;">
+      <div class="friends-fullview">
+        <div class="friends-fullview-header">
+          <button class="btn btn-ghost dashboard-back-btn" id="btn-friends-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span data-i18n="dashboardBack">Back</span>
+          </button>
+          <h2 class="friends-fullview-title" data-i18n="friendsListTitle">Friends List</h2>
+        </div>
+        <!-- Filters -->
+        <div class="friends-filters">
+          <button class="friends-filter active" data-filter="all" data-i18n="friendsAll">All</button>
+          <button class="friends-filter" data-filter="online" data-i18n="friendsOnline">Online</button>
+          <button class="friends-filter" data-filter="ingame" data-i18n="friendsInGame">In Game</button>
+          <button class="friends-filter" data-filter="offline" data-i18n="friendsOffline">Offline</button>
+        </div>
+        <div class="friends-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="text" class="friends-search-input" id="friends-search-input" data-i18n-placeholder="friendsSearch" placeholder="Search friends..." autocomplete="off" spellcheck="false">
+        </div>
+        <div class="friends-full-list" id="friends-full-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       MODAL: Add Account
+       ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-add" style="display: none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="loginTitle">Add Roblox Account</h2>
+        <button class="modal-close" id="modal-add-close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description" data-i18n="loginDescription">Log in to your Roblox account in the window that opens. Your session will be captured automatically.</p>
+        
+        <button class="btn btn-primary btn-block" id="btn-login-roblox">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>
+          </svg>
+          <span data-i18n="loginButton">Open Roblox Login</span>
+        </button>
+
+        <div class="divider">
+          <span data-i18n="loginManualTitle">Or paste cookie manually</span>
+        </div>
+
+        <div class="input-group">
+          <input type="password" class="input" id="input-cookie" data-i18n-placeholder="loginManualPlaceholder" placeholder="Paste .ROBLOSECURITY cookie here..." autocomplete="off" spellcheck="false">
+          <button class="btn btn-secondary" id="btn-add-cookie">
+            <span data-i18n="loginManualButton">Add with Cookie</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Loading state -->
+      <div class="modal-loading" id="modal-loading" style="display: none;">
+        <div class="spinner"></div>
+        <p data-i18n="loginLoading">Logging in...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       MODAL: Confirm Remove
+       ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-confirm" style="display: none;">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="confirmRemoveTitle">Remove Account</h2>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description" data-i18n="confirmRemoveMessage">Are you sure you want to remove this account?</p>
+        <div class="confirm-account-preview" id="confirm-account-preview"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="btn-confirm-cancel">
+            <span data-i18n="confirmNo">Cancel</span>
+          </button>
+          <button class="btn btn-danger" id="btn-confirm-remove">
+            <span data-i18n="confirmYes">Remove</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       MODAL: Settings
+       ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-settings" style="display: none;">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="settingsTitle">Settings</h2>
+        <button class="modal-close" id="modal-settings-close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-group">
+          <label class="settings-label" data-i18n="settingsLanguage">Language</label>
+          <div class="settings-toggle-group">
+            <button class="settings-toggle active" data-locale="en">English</button>
+            <button class="settings-toggle" data-locale="ua">Українська</button>
+          </div>
+        </div>
+        <div class="settings-group" style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+            <div>
+              <label class="settings-label" data-i18n="settingsMultiInstance" style="margin-bottom: 4px;">Multi-Instance Launching</label>
+              <div style="font-size: 11px; color: var(--text-muted);" data-i18n="settingsMultiInstanceDesc">Allows running multiple Roblox clients at once</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="setting-multi-instance">
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       MODAL: Server Browser
+       ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-servers" style="display: none;">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div class="server-modal-title-wrap">
+          <h2 class="modal-title" data-i18n="serverBrowserTitle">Select Server</h2>
+          <span class="server-game-name" id="server-game-name"></span>
+        </div>
+        <button class="modal-close" id="modal-servers-close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- Quick Join -->
+        <button class="btn btn-primary btn-block server-quick-join" id="btn-quick-join">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span data-i18n="serverQuickJoin">Quick Join</span>
+        </button>
+
+        <!-- Server Tabs -->
+        <div class="server-tabs">
+          <button class="server-tab active" data-server-type="Public" data-i18n="serverTabPublic">Public</button>
+          <button class="server-tab" data-server-type="Friend" data-i18n="serverTabFriends">Friends</button>
+          <button class="server-tab" data-server-type="VIP" data-i18n="serverTabVIP">VIP</button>
+        </div>
+
+        <!-- Server List -->
+        <div class="server-list" id="server-list">
+          <!-- Server items injected here -->
+        </div>
+        <div class="server-loading" id="server-loading" style="display: none;">
+          <div class="spinner spinner-sm"></div>
+          <p data-i18n="serverLoading">Loading servers...</p>
+        </div>
+        <div class="server-empty" id="server-empty" style="display: none;">
+          <p data-i18n="serverEmpty">No servers available</p>
+        </div>
+        <button class="btn btn-ghost btn-block server-load-more" id="btn-load-more-servers" style="display: none;" data-i18n="serverLoadMore">Load More</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       MODAL: Friend Profile
+       ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-profile" style="display: none;">
+    <div class="modal modal-lg modal-profile">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="profileTitle">Profile</h2>
+        <button class="modal-close" id="modal-profile-close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="profile-content">
+        <!-- Profile content injected by JS -->
+        <div class="profile-loading" id="profile-loading">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context Menu -->
+  <div class="context-menu" id="context-menu" style="display: none;">
+    <button class="context-menu-item" id="ctx-launch">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="5 3 19 12 5 21 5 3"/>
+      </svg>
+      <span data-i18n="ctxLaunch">Launch Game</span>
+    </button>
+    <button class="context-menu-item" id="ctx-refresh">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="23 4 23 10 17 10"/>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+      </svg>
+      <span data-i18n="ctxRefresh">Refresh Data</span>
+    </button>
+    <button class="context-menu-item" id="ctx-copy-cookie">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </svg>
+      <span data-i18n="ctxCopyCookie">Copy Cookie</span>
+    </button>
+    <button class="context-menu-item" id="ctx-set-group">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+        <line x1="7" y1="7" x2="7.01" y2="7"/>
+      </svg>
+      <span data-i18n="ctxSetGroup">Set Group/Tag</span>
+    </button>
+    <button class="context-menu-item" id="ctx-relogin">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <span data-i18n="ctxRelogin">Re-login / Update Cookie</span>
+    </button>
+    <div class="context-menu-divider"></div>
+    <button class="context-menu-item context-menu-item-danger" id="ctx-remove">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+      </svg>
+      <span data-i18n="ctxRemove">Remove Account</span>
+    </button>
+  </div>
+
+  <!-- Modal: Set Group Tag -->
+  <div class="modal-overlay" id="modal-group" style="display: none;">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="groupPromptTitle">Set Group Tag</h2>
+        <button class="modal-close" id="modal-group-close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description" data-i18n="groupPromptDesc" style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+          Enter a group name for this account or leave blank to remove.
+        </p>
+        <div class="form-group">
+          <input type="text" id="input-group-tag" class="text-input" placeholder="Group name..." data-i18n-placeholder="groupPromptPlaceholder">
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+          <button class="btn btn-ghost" id="btn-group-cancel" data-i18n="groupPromptCancel">Cancel</button>
+          <button class="btn btn-primary" id="btn-group-save" data-i18n="groupPromptSave">Save Tag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Re-login (Update Cookie) -->
+  <div class="modal-overlay" id="modal-relogin" style="display: none;">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="reloginTitle">Session Expired</h2>
+        <button class="modal-close" id="modal-relogin-close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description" data-i18n="reloginDesc" style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+          Your session for this account has expired. Please paste a new .ROBLOSECURITY cookie to restore it.
+        </p>
+        <div class="form-group">
+          <textarea id="input-relogin-cookie" class="text-input" rows="4" placeholder="Paste .ROBLOSECURITY cookie here..." style="font-family: monospace; font-size: 11px; resize: none;"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+          <button class="btn btn-ghost" id="btn-relogin-cancel" data-i18n="confirmNo">Cancel</button>
+          <button class="btn btn-primary" id="btn-relogin-submit" data-i18n="reloginButton">Update Cookie</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       MODAL: Virtual Device Interactive Controller
+       ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-device-control" style="display: none;">
+    <div class="modal modal-lg device-control-modal">
+      <div class="modal-header">
+        <div class="device-modal-title-wrap">
+          <h2 class="modal-title" id="device-control-title">Virtual Device Control</h2>
+          <span class="device-modal-status" id="device-control-status">Running</span>
+        </div>
+        <button class="modal-close" id="modal-device-control-close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body device-control-body">
+        <div class="interactive-screen-container" id="interactive-screen-container">
+          <canvas class="interactive-canvas" id="interactive-canvas" width="1024" height="768"></canvas>
+          <div class="keyboard-focus-indicator" id="keyboard-focus-indicator" tabindex="0">
+            Click here to enable keyboard controls
+          </div>
+        </div>
+        <div class="device-control-footer">
+          <div class="device-control-instructions">
+            <span>🖱️ Click/drag to interact</span> • <span>⌨️ Click "Enable keyboard controls" to type/use keyboard shortcuts</span>
+          </div>
+          <div class="device-control-actions">
+            <button class="btn btn-secondary" id="btn-device-type-text">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
+              </svg>
+              Paste Text
+            </button>
+            <button class="btn btn-danger" id="btn-device-control-stop">Stop Device</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       MODAL: Application Log Panel
+       ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-logs" style="display: none;">
+    <div class="modal modal-lg log-panel-modal">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="4 17 10 11 4 5"/>
+            <line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+          <h2 class="modal-title">Application Logs</h2>
+          <span class="log-count-badge" id="log-count-badge">0</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div class="log-filter-group">
+            <button class="log-filter-btn active" data-log-filter="all">All</button>
+            <button class="log-filter-btn" data-log-filter="info">Info</button>
+            <button class="log-filter-btn" data-log-filter="success">Success</button>
+            <button class="log-filter-btn" data-log-filter="warn">Warn</button>
+            <button class="log-filter-btn" data-log-filter="error">Error</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-clear-logs" title="Clear logs">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </button>
+          <button class="modal-close" id="modal-logs-close" aria-label="Close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="log-panel-body" id="log-panel-body">
+        <div class="log-entries" id="log-entries">
+          <!-- Log entries injected here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

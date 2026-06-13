@@ -1,0 +1,42 @@
+{
+  "name": "roblox-account-manager",
+  "version": "1.0.0",
+  "description": "Cross-platform Roblox Account Manager for Windows and Linux",
+  "homepage": "https://github.com/anoubios/roblox-account-manager",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "build:linux": "electron-builder --linux",
+    "build:win": "electron-builder --win",
+    "build": "electron-builder"
+  },
+  "author": {
+    "name": "anoubios",
+    "email": "anoubios@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  },
+  "build": {
+    "appId": "com.anoubios.roblox-account-manager",
+    "productName": "Roblox Account Manager",
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": ["deb"],
+      "category": "Utility",
+      "icon": "src/assets/icon.png",
+      "executableName": "roblox-account-manager"
+    },
+    "win": {
+      "target": ["nsis"],
+      "icon": "src/assets/icon.png"
+    }
+  }
+}
